@@ -113,7 +113,10 @@ class QuerySpec: XCTestCase {
             "age":.gt(18)
         ])
         let serialized = query.serialize()
-        XCTAssertTrue(NSDictionary(dictionary: serialized).isEqual(to: ["$or": [["name": ["$ne": "bob"]], ["age": ["$gt": 18]]]]))
+        let clauses = serialized["$or"] as? [[String: Any]] ?? []
+        XCTAssertEqual(clauses.count, 2)
+        XCTAssertTrue(clauses.contains { NSDictionary(dictionary: $0).isEqual(to: ["name": ["$ne": "bob"]]) })
+        XCTAssertTrue(clauses.contains { NSDictionary(dictionary: $0).isEqual(to: ["age": ["$gt": 18]]) })
     }
 
     func testShouldSerializeMultipleQueries() {

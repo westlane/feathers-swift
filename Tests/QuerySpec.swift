@@ -128,4 +128,11 @@ class QuerySpec: XCTestCase {
         XCTAssertTrue(NSDictionary(dictionary: serialized).isEqual(to: ["age": ["$gt": 18, "$lt": 100]]))
     }
 
+    func testPaginationFieldsArePublic() {
+        let pagination = Pagination(total: 42, limit: 10, skip: 20)
+        XCTAssertEqual(pagination.total, 42)
+        XCTAssertEqual(pagination.limit, 10)
+        XCTAssertEqual(pagination.skip, 20)
+    }
+
 }
